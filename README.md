@@ -4,7 +4,7 @@
 
 ## 專案版本
 
-目前版本：**v1.0.0**（六分頁版本）。完整原始專案壓縮檔：`komorebi-ledger-v1.0.0.zip`。
+目前版本：**v1.0.0**（六分頁版）。原始專案 Git 備份包含初始提交與 `v1.0.0` 標籤；本 GitHub 儲存庫保留上傳及部署的提交紀錄。
 
 ## 六大分頁
 
@@ -20,7 +20,7 @@
 - 帳本只存放在使用者目前瀏覽器的 `localStorage`，不會傳送到 GitHub 或網站伺服器。
 - 不同瀏覽器／裝置的資料互相獨立，不提供雲端同步。
 - 清除瀏覽器網站資料可能造成帳本遺失，請定期從「資料管理」匯出 JSON 備份。
-- 公開儲存庫只包含程式碼，不含個人帳本資料。
+- 公開儲存庫只包含前端程式碼封裝，不包含個人帳本資料。
 
 ## 本機執行
 
@@ -32,10 +32,24 @@ py -m http.server 8000
 
 再用瀏覽器開啟 `http://localhost:8000`。
 
-## GitHub Pages
+## GitHub Pages 首次發布
 
-此儲存庫包含 Pages 工作流程。首次部署前，請至 **Settings → Pages**，將 **Build and deployment → Source** 設為 **GitHub Actions**。之後推送到 `main` 分支會自動建置與部署。
+本儲存庫包含自動部署工作流程：`.github/workflows/deploy-pages.yml`。網站檔案封裝分段保存在 `.github/archive/`，工作流程會先還原網站，再部署到 GitHub Pages。
+
+首次發布請完成：
+
+1. 開啟本儲存庫的 **Settings → Pages**。
+2. 在 **Build and deployment → Source** 選擇 **GitHub Actions**。
+3. 開啟 **Actions → Deploy Komorebi Ledger to GitHub Pages**。
+4. 點選 **Run workflow**，分支選 `main`，再按一次 **Run workflow**。
+5. 等待工作流程成功，於 Actions 的部署工作或 Pages 設定頁取得網站網址。
+
+之後推送到 `main` 分支，工作流程會自動重新部署。
+
+## 版本更新
+
+每次功能更新請同步修改 `CHANGELOG.md`，並使用明確的提交訊息，例如 `feat: add recurring transaction`。正式版本請建立對應版本標籤，例如 `v1.0.1`。
 
 ## 授權
 
-MIT License，詳見壓縮專案中的 `LICENSE`。
+MIT License，詳見專案原始封裝中的 `LICENSE`。
